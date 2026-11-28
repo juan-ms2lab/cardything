@@ -1,0 +1,22 @@
+[Unit]
+Description=Cardything - Kanban Todo Application
+After=network.target
+
+[Service]
+Type=simple
+User=apps
+Group=apps
+WorkingDirectory=/srv/apps/cardything/.next/standalone
+ExecStart=/srv/apps/cardything/start.sh
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=cardything
+
+# Environment
+Environment=NODE_ENV=production
+Environment=PORT=3011
+
+[Install]
+WantedBy=multi-user.target
